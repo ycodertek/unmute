@@ -65,7 +65,7 @@ cd ../dockerless
 # Create environment setup script for different deployment scenarios
 print_status "Creating environment setup helper..."
 
-cat > configure_backend_url.sh << 'EOF'
+cat > configure_backend_url.sh << 'CONFIG_URL_EOF'
 #!/bin/bash
 set -euo pipefail
 
@@ -153,7 +153,7 @@ print_status "Please restart the frontend service to apply the changes"
 print_status "Run: ./stop_all.sh && ./start_all.sh"
 
 cd ../dockerless
-EOF
+CONFIG_URL_EOF
 
 chmod +x configure_backend_url.sh
 
