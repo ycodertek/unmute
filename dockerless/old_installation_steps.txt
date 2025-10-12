@@ -1,0 +1,44 @@
+Installation Steps
+1. Install System Dependencies
+apt-get update && apt-get install -y \
+  git curl build-essential pkg-config libssl-dev \
+  cmake ninja-build libopus-dev
+2. Clone Repository
+git clone https://github.com/kyutai-labs/unmute.git
+cd unmute
+3. Install Development Tools
+Install uv (Python package manager)
+
+curl -LsSf https://astral.sh/uv/install.sh | sh
+source $HOME/.local/bin/env
+
+# Install Rust
+curl https://sh.rustup.rs -sSf | sh -s -- -y
+source "$HOME/.cargo/env"
+
+# Install pnpm (Node.js package manager)
+curl -fsSL https://get.pnpm.io/install.sh | sh -
+source /root/.bashrc
+
+4. Prepare TTS Dependencies
+The TTS service requires Python dependencies for its Rust server. Set up the environment before building:
+cd dockerless
+
+# Download required dependency files
+[ -f pyproject.toml ] || wget https://raw.githubusercontent.com/kyutai-labs/moshi/9837ca328d58deef5d7a4fe95a0fb49c902ec0ae/rust/moshi-server/pyproject.toml
+[ -f uv.lock ] || wget https://raw.githubusercontent.com/kyutai-labs/moshi/9837ca328d58deef5d7a4fe95a0fb49c902ec0ae/rust/moshi-server/uv.lock
+
+# Create and activate virtual environment
+uv venv
+source .venv/bin/activate
+
+# Set Python library path for Rust build
+export LD_LIBRARY_PATH=$(python -c 'import sysconfig; print(sysconfig.get_config_var("LIBDIR"))')
+
+# Fix for GCC 15 compatibility
+export CXXFLAGS="-include cstdint"
+
+cd ..
+5. Install TTS Server
+bash# Install moshi-server with CUDA support
+cargo install --features cuda moshi-server@0.6.3

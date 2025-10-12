@@ -13,6 +13,10 @@ echo "Creating Python virtual environment..."
 uv venv
 source .venv/bin/activate
 
+# Install Python dependencies (this is the missing step!)
+echo "Installing Python dependencies..."
+uv sync
+
 # Set Python library path for Rust build
 echo "Setting Python library path for Rust build..."
 export LD_LIBRARY_PATH=$(python -c 'import sysconfig; print(sysconfig.get_config_var("LIBDIR"))')
