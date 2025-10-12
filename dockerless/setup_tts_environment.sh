@@ -3,8 +3,6 @@ set -euo pipefail
 
 echo "Preparing TTS Dependencies..."
 
-cd dockerless
-
 # Download required dependency files
 echo "Downloading TTS dependency files..."
 [ -f pyproject.toml ] || wget https://raw.githubusercontent.com/kyutai-labs/moshi/9837ca328d58deef5d7a4fe95a0fb49c902ec0ae/rust/moshi-server/pyproject.toml
@@ -22,7 +20,5 @@ export LD_LIBRARY_PATH=$(python -c 'import sysconfig; print(sysconfig.get_config
 # Fix for GCC 15 compatibility
 echo "Setting GCC 15 compatibility flags..."
 export CXXFLAGS="-include cstdint"
-
-cd ..
 
 echo "TTS environment prepared successfully!"
